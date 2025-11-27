@@ -1,0 +1,57 @@
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 0.75rem;
+  font-family: inherit;
+}
+.toggle-switch input {
+  display: none;
+}
+.slider {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  transition: background 0.3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.toggle-switch.checked .slider {
+  background: #2563eb;
+}
+.slider::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.toggle-switch.checked .slider::before {
+  transform: translateX(24px);
+}
+.status-label {
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: 0.02em;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+.toggle-switch.checked .status-label {
+  color: #2563eb;
+}
+.toggle-switch.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.toggle-switch.deleted .slider {
+  background: #9ca3af;
+}
+.toggle-switch.deleted .status-label {
+  color: #b91c1c;
+}
